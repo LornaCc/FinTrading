@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-10-30",
+  "method": "Read-only GitHub API metadata and actual source files; independently authored local adaptation, no third-party code executed or prompt text copied.",
+  "stars_are_not_quality_or_return_guarantees": true,
+  "sources": [
+    {"repository": "TauricResearch/TradingAgents", "stars": 118481, "license": "Apache-2.0", "commit": "c4544913a14ed3df5f1ed7b9e8483270ce20682a", "files": ["tradingagents/portfolio.py", "tradingagents/agents/managers/portfolio_manager.py", "tradingagents/agents/risk_mgmt/conservative_debator.py"]},
+    {"repository": "anthropics/financial-services", "stars": 40921, "license": "Apache-2.0", "commit": "60565064557ca77b12f62aa7877f365d111c129d", "files": ["plugins/agent-plugins/meeting-prep-agent/skills/client-review/SKILL.md"], "note": "Former financial-services-plugins redirects here; current license checked, not inferred from historical mirrors."},
+    {"repository": "AI4Finance-Foundation/FinRobot", "stars": 8336, "license": "Apache-2.0 at root and desktop; wealth-management skills have upstream attribution", "commit": "63e1884a42ea7b729551a5424b4bd6a65af636e0", "files": ["finrobot_desktop/skills/wealth-management/portfolio-rebalance/SKILL.md", "finrobot_desktop/skills/ATTRIBUTION.md"], "note": "ATTRIBUTION records Anthropic origin and historical MIT conversion; do not treat historical attribution as current upstream license."}
+  ],
+  "evaluated_not_imported": [
+    {"repository": "virattt/dexter", "stars": 27727, "license": "unverified; GitHub API null and no LICENSE found in inspected tree", "commit": "534f6be455523c5926eba72bdaf4f914555be5c9", "file": "src/skills/write-memo/SKILL.md", "reason": "No prompt or code imported without verified license."},
+    {"repository": "AI4Finance-Foundation/FinGPT", "stars": 21489, "license": "MIT", "commit": "ac5c5443fbeeafad801e7a3c188e4f24cfaad4d8", "file": "fingpt/FinGPT_Forecaster/prompt.py", "reason": "Label-conditioned training-data prompts are not live account advice."}
+  ]
+}

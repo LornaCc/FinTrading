@@ -1,0 +1,47 @@
+{
+  "version": "metric-phrase-v1",
+  "status": "predeclared_before_query_execution",
+  "input": "public question text only; no gold, retrieval hits, document text, IDs or known values",
+  "strategy": "Cut ancillary instructions after the first question mark or sentence boundary. Choose the longest recognized financial metric phrase present in that primary request. Use only that phrase for lexical retrieval because column/header context can be in adjacent chunks. If no phrase matches, retain the whole original question. No extra retrieval call or expansion.",
+  "primary_request_separators": [
+    "？",
+    "?",
+    "。",
+    "！",
+    "!",
+    "请注明",
+    "需核查",
+    "注意"
+  ],
+  "metric_phrases": [
+    "归属于母公司股东的净利润",
+    "归属于上市公司股东的净利润",
+    "经营活动产生的现金流量净额",
+    "归属于母公司所有者的净利润",
+    "扣除非经常性损益的净利润",
+    "营业收入",
+    "营业总收入",
+    "营业利润",
+    "利润总额",
+    "净利润",
+    "资产总额",
+    "负债总额",
+    "资产负债率",
+    "基本每股收益",
+    "稀释每股收益",
+    "研发费用",
+    "销售费用",
+    "管理费用"
+  ],
+  "tie_break": "longest phrase, then earliest occurrence, then lexical order",
+  "query_budget": {
+    "search_calls_per_case_per_condition": 1,
+    "no_model_calls": true,
+    "no_external_network": true
+  },
+  "conditions": {
+    "original": "unchanged original public question",
+    "rule_metric_phrase": "deterministic metric-phrase-v1",
+    "manual_keywords": "legacy public keywords; diagnostic only, excluded from candidate improvement claims"
+  }
+}

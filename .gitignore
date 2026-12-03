@@ -1,0 +1,40 @@
+# Local credentials and TLS material
+.env
+.env.*
+!/.env.example
+!/.env.deepseek.example
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+.secrets*
+
+# Runtime state, uploads, evaluation outputs and weights
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.log
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local tools and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+.DS_Store

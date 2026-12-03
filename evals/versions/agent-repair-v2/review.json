@@ -1,0 +1,32 @@
+{
+  "version": "agent-repair-v2",
+  "human_reviewed": false,
+  "reviewer": "agent",
+  "scope": "wording and required behavior review; original-page references carried from seed visual check",
+  "changes": [
+    "direct QA never requires child jobs; original question rerun without invented follow-up",
+    "background research explicitly requested; follow-up only after observed child success",
+    "two unseen wording variants fixed before model run; one fact and one yuan-difference display",
+    "memory three-turn correction retained"
+  ],
+  "not_claimed": [
+    "human gold certification",
+    "blind holdout",
+    "query optimization improvement"
+  ],
+  "revision": "post_independent_agent_review_r1",
+  "reviewer_count": 2,
+  "independently_rechecked_pages": [
+    "moutai-2024:63",
+    "moutai-2024:64",
+    "midea-2024:9",
+    "midea-2024:158"
+  ],
+  "review_corrections": [
+    "literal unit label replaced by necessary 元",
+    "removed unrequested only-answer restriction from single-fact rubric",
+    "source-location question accepts annual-report consolidated-table location; no forced chunk ID/page",
+    "yuan-difference seed uses explicit cents precision instead of 亿元 display tolerance"
+  ],
+  "prior_draft_preserved": "draft-before-review"
+}

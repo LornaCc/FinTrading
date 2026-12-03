@@ -1,0 +1,4 @@
+d19cbe54e0348c9a6274b023b7aa1b009264c68dce2f12fad64d7247b525bc91  evals/versions/bge-m3-holdout-v1/cases.json
+cc557d9543c70ef87ce6fb3e7d9025de74ba868264311f16c2840676d981159b  evals/versions/bge-m3-holdout-v1/README.md
+c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006  data/eval-corpus/holdout-bge-m3/gree-2024.pdf
+58b4e193048d386552f0cc4d70889196818c9289d9ea69d4e3d016beaa231344  data/eval-corpus/holdout-bge-m3/haday-2024-operating.pdf

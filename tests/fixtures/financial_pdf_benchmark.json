@@ -1,0 +1,262 @@
+{
+  "benchmark_id": "financial-pdf-official-2024-v1",
+  "verification_method": "Local original PDF -> pdftoppm rasterization -> visual inspection of pages, cross-check with independent pdfplumber extraction. Values below are human/assistant visually verified reference facts, not production-parser output.",
+  "sources": [
+    {
+      "id": "moutai-2024",
+      "issuer": "贵州茅台酒股份有限公司",
+      "security": "600519",
+      "report": "2024年年度报告",
+      "official_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "physical_pages": 143,
+      "publication_date": "2025-04-03",
+      "table_pages_checked": [
+        63,
+        64,
+        65
+      ],
+      "rendered_pages_visually_checked": [
+        63,
+        64
+      ],
+      "page_number_note": "Physical page63/64 equals printed63/64.",
+      "bytes": 3626217,
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "filename": "moutai-2024.pdf"
+    },
+    {
+      "id": "midea-2024",
+      "issuer": "美的集团股份有限公司",
+      "security": "000333",
+      "report": "2024年度报告",
+      "official_url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222951181.PDF",
+      "physical_pages": 295,
+      "publication_date": "2025-03-29",
+      "table_pages_checked": [
+        9,
+        10,
+        158
+      ],
+      "rendered_pages_visually_checked": [
+        9,
+        158
+      ],
+      "page_number_note": "Cover adds one: physical9=printed8; physical158=printed157.",
+      "bytes": 6737887,
+      "sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "filename": "midea-2024.pdf"
+    }
+  ],
+  "facts": [
+    {
+      "id": "moutai-revenue-2024",
+      "source_id": "moutai-2024",
+      "issuer": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "raw_row_label": "其中：营业收入",
+      "fiscal_year": 2024,
+      "scope": "合并",
+      "currency": "CNY",
+      "unit": "元",
+      "unit_scale_to_yuan": 1,
+      "raw_value": "170,899,152,276.34",
+      "decimal_value": "170899152276.34",
+      "physical_page": 63,
+      "printed_page": "63",
+      "table_title": "合并利润表",
+      "header_physical_page": 63,
+      "table_id_reference_default": "P63-T2",
+      "visual_confirmation": true,
+      "anti_confusion_value": {
+        "metric": "营业总收入",
+        "value": "174,144,069,958.25"
+      }
+    },
+    {
+      "id": "moutai-parent-net-profit-2024",
+      "source_id": "moutai-2024",
+      "issuer": "贵州茅台酒股份有限公司",
+      "metric": "归属于母公司股东的净利润",
+      "raw_row_label": "1.归属于母公司股东的净利润（净亏损以“-”号填列）",
+      "fiscal_year": 2024,
+      "scope": "合并归母",
+      "currency": "CNY",
+      "unit": "元",
+      "unit_scale_to_yuan": 1,
+      "raw_value": "86,228,146,421.62",
+      "decimal_value": "86228146421.62",
+      "physical_page": 64,
+      "printed_page": "64",
+      "table_title": "合并利润表续表",
+      "header_physical_page": 63,
+      "table_id_reference_default": "P64-T1",
+      "visual_confirmation": true,
+      "requires_cross_page_header_association": true,
+      "acceptable_conservative_result": "Retain page/table cells and mark year/unit/header unknown instead of guessing; count as text/structural preservation only, not full semantic success.",
+      "anti_confusion_value": {
+        "metric": "净利润",
+        "value": "89,334,728,025.90"
+      }
+    },
+    {
+      "id": "midea-revenue-2024",
+      "source_id": "midea-2024",
+      "issuer": "美的集团股份有限公司",
+      "metric": "营业收入",
+      "raw_row_label": "营业收入（千元）",
+      "fiscal_year": 2024,
+      "scope": "合并",
+      "currency": "CNY",
+      "currency_basis": "Also explicitly reported in financial statement physical page158 with unit人民币千元 and consolidated column.",
+      "unit": "千元",
+      "unit_scale_to_yuan": 1000,
+      "raw_value": "407,149,600",
+      "decimal_value": "407149600",
+      "normalized_yuan": "407149600000",
+      "physical_page": 9,
+      "printed_page": "8",
+      "table_title": "主要会计数据和财务指标",
+      "header_physical_page": 9,
+      "table_id_reference_default": "P9-T3",
+      "visual_confirmation": true,
+      "corroborating_physical_page": 158
+    },
+    {
+      "id": "midea-parent-net-profit-2024",
+      "source_id": "midea-2024",
+      "issuer": "美的集团股份有限公司",
+      "metric": "归属于上市公司股东的净利润",
+      "raw_row_label": "归属于上市公司股东的净利润（千元）",
+      "fiscal_year": 2024,
+      "scope": "合并归母",
+      "currency": "CNY",
+      "currency_basis": "Also explicitly reported in financial statement physical page158 with unit人民币千元 and consolidated column.",
+      "unit": "千元",
+      "unit_scale_to_yuan": 1000,
+      "raw_value": "38,537,237",
+      "decimal_value": "38537237",
+      "normalized_yuan": "38537237000",
+      "physical_page": 9,
+      "printed_page": "8",
+      "table_title": "主要会计数据和财务指标",
+      "header_physical_page": 9,
+      "table_id_reference_default": "P9-T3",
+      "visual_confirmation": true,
+      "corroborating_physical_page": 158
+    }
+  ],
+  "hard_cases": [
+    {
+      "source_id": "moutai-2024",
+      "physical_pages": [
+        63,
+        64,
+        65
+      ],
+      "type": "cross-page continuation followed by new accounting scope",
+      "description": "p63 consolidated income statement header; p64 continuation without date/unit headings; p65 switches to parent-company income statement. Do not infer headers merely by page adjacency."
+    },
+    {
+      "source_id": "midea-2024",
+      "physical_pages": [
+        9
+      ],
+      "type": "spurious empty columns and split label",
+      "description": "Visual table is5columns; pdfplumber default produces9columns with null/empty separators and splits扣非净利润 label across two extracted rows. Units are embedded per row (千元,元/股,percent); page-level single unit is insufficient."
+    },
+    {
+      "source_id": "midea-2024",
+      "physical_pages": [
+        158
+      ],
+      "type": "borderless table and multilevel mixed-scope header",
+      "description": "Title2024年度合并及公司利润表; amount unit人民币千元. Four numeric columns:2024合并,2023合并(经重列),2024公司,2023公司. Default table detection0; text strategy1table48rows7columns. Values retained as text do not prove structure/column semantics.",
+      "reference_row": {
+        "metric": "营业收入",
+        "values": [
+          "407,149,600",
+          "372,037,280",
+          "946,607",
+          "1,028,572"
+        ]
+      },
+      "anti_confusion_row": {
+        "metric": "营业总收入",
+        "values": [
+          "409,084,266",
+          "373,709,804",
+          "946,607",
+          "1,028,572"
+        ]
+      },
+      "visual_confirmation": true
+    }
+  ],
+  "acceptance_dimensions": [
+    "original byte SHA256 matches",
+    "physical page count preserved",
+    "full-document parsing completes without silent truncation; budgets/deadline explicit",
+    "chunks carry source and physical page references and stable ids",
+    "table row/cell values and relevant headers preserved",
+    "year/unit/currency/accounting scope correctly identified or explicitly unknown",
+    "all four reference facts found on exact source pages",
+    "no conflation with anti-confusion figures; no claim of complete semantic extraction for unresolved headers",
+    "elapsed time and table/chunk counts recorded"
+  ],
+  "limitations": [
+    "Two text-bearing machine-generated reports only; no claim about arbitrary filings or OCR/scanned PDFs.",
+    "Ground truth is4selected facts, not a labeled audit of all report tables.",
+    "Reference pdfplumber output itself is not assumed structurally correct; visual rendering is the fact reference."
+  ],
+  "consumer_cases": [
+    {
+      "id": "moutai-revenue-2024",
+      "source_id": "moutai-2024",
+      "page": 63,
+      "metric": "营业收入",
+      "entity": "贵州茅台酒股份有限公司",
+      "year": 2024,
+      "value": "170,899,152,276.34",
+      "unit": "元"
+    },
+    {
+      "id": "moutai-revenue-2023",
+      "source_id": "moutai-2024",
+      "page": 63,
+      "metric": "营业收入",
+      "entity": "贵州茅台酒股份有限公司",
+      "year": 2023,
+      "value": "147,693,604,994.14",
+      "unit": "元"
+    },
+    {
+      "id": "moutai-continuation-profit-2024",
+      "source_id": "moutai-2024",
+      "page": 64,
+      "metric": "归属于母公司股东的净利润",
+      "entity": "贵州茅台酒股份有限公司",
+      "year": 2024,
+      "value": "86,228,146,421.62",
+      "unit": "元"
+    },
+    {
+      "id": "midea-revenue-2024",
+      "source_id": "midea-2024",
+      "page": 9,
+      "metric": "营业收入",
+      "entity": "美的集团股份有限公司",
+      "year": 2024,
+      "value": "407,149,600",
+      "unit": "千元"
+    }
+  ],
+  "calculation_reference": {
+    "source_id": "moutai-2024",
+    "metric": "营业收入",
+    "current_year": 2024,
+    "prior_year": 2023,
+    "expression": "round(current - previous, 2)",
+    "unit": "元",
+    "expected_decimal": "23205547282.20"
+  }
+}

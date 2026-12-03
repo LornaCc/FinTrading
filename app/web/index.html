@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>金融助手</title>
+    <link rel="stylesheet" href="/static/chat.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" aria-label="金融助手首页"
+          ><span class="brand-mark">金</span
+          ><span>金融助手</span></a
+        >
+        <button id="main-workspace-btn" class="new-chat workspace-active">
+          <span>◉</span>主对话
+        </button>
+        <a href="/portfolio" class="workspace-link">我的账户 <span aria-hidden="true">↗</span></a>
+        <details id="research-tasks" class="sidebar-tasks" hidden>
+          <summary>研究记录</summary>
+          <nav id="research-task-list" aria-label="本主对话的研究任务"></nav>
+        </details>
+        <div class="sidebar-footer">
+          <button id="history-btn" class="history-entry" type="button">历史记录 <span>↗</span></button>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <header class="topbar">
+          <button id="menu-btn" class="icon-button" aria-label="打开工作台导航">
+            ☰
+          </button>
+          <div>
+            <h1 id="conversation-title">主对话</h1>
+            <span id="connection-status" class="connection-status"
+              >正在连接</span
+            >
+          </div>
+          <a class="mobile-account" href="/portfolio">我的账户 ↗</a>
+        </header>
+        <div
+          id="conversation-error"
+          class="page-error"
+          role="alert"
+          hidden
+        ></div>
+        <section id="home-investing" class="home-investing" aria-labelledby="home-investing-heading">
+          <div class="investing-main">
+            <div class="investing-meta">
+              <h2 id="home-investing-heading">我的投资</h2>
+              <span id="investment-status" class="investing-status">读取账户中</span>
+            </div>
+            <p id="investment-headline" class="investing-headline" hidden></p>
+            <p id="investment-summary" class="investing-summary">正在读取持仓与最近的建议…</p>
+            <p id="investment-time" class="investing-time" hidden></p>
+          </div>
+          <div class="investing-actions">
+            <button id="investment-refresh" class="investment-button" type="button" hidden>更新建议</button>
+            <button id="investment-ask" class="investment-button quiet" type="button" hidden>追问建议</button>
+            <a id="investment-account" class="investment-button quiet" href="/portfolio">打开账户</a>
+          </div>
+          <p id="investment-notice" class="investing-notice" role="status" hidden></p>
+        </section>
+        <details id="conversation-memory" class="memory-panel" hidden>
+          <summary>对话记忆 <span id="memory-summary" class="subtle"></span></summary>
+          <div id="memory-details" class="subtle"></div>
+          <p class="subtle">仅用于本次对话，行情每次重新查询。清空后保留聊天记录和投资条件，从下一条消息重新接续话题。</p>
+          <button id="memory-clear" class="small-button" type="button">清空话题记忆</button>
+          <span id="memory-notice" class="subtle" role="status"></span>
+        </details>
+        <details id="investor-profile" class="profile-panel" hidden>
+          <summary>投资讨论条件 <span id="profile-summary" class="subtle"></span></summary>
+          <p class="subtle">在这里确认本次聊天里的资金用途、期限和风险条件。基金账户的持仓与现金在「我的账户」维护。</p>
+          <div id="profile-status" class="subtle" role="status"></div>
+          <form id="profile-form" class="profile-form">
+            <label>资金用途<input id="profile-purpose" maxlength="300" placeholder="例如：半年后支付首付" /></label>
+            <label>距今多久不用（个月）<input id="profile-horizon" type="number" min="0" max="1200" step="0.001" /></label>
+            <label>取用需求<select id="profile-liquidity"><option value="">尚不确定</option><option value="on_demand">随时可能用</option><option value="within_1m">1个月内要用</option><option value="within_6m">半年内要用</option><option value="within_12m">一年内要用</option><option value="over_12m">一年后才用</option><option value="no_planned_need">暂无取用计划</option></select></label>
+            <label>可承受损失（%）<input id="profile-loss" type="number" min="0" max="100" step="0.1" placeholder="0 表示不能承受损失" /></label>
+            <label>当前单一标的最高占比（%）<input id="profile-concentration" type="number" min="0" max="100" step="0.1" /></label>
+            <label>现有投资持仓<select id="profile-holdings-state"><option value="unknown">尚未确认</option><option value="none">确认没有投资持仓</option><option value="specified">填写持仓及占比</option></select></label>
+            <div id="profile-holdings" class="profile-wide" hidden>
+              <div id="profile-holding-rows"></div>
+              <button id="profile-add-holding" type="button" class="small-button">＋ 添加持仓</button>
+              <p class="subtle">占比以可投资资金为基准；未知的占比请先确认后再填写。</p>
+            </div>
+            <label class="profile-wide">限制条件（每行一项）<textarea id="profile-restrictions" rows="2" maxlength="2000" placeholder="例如：不能动用首付款"></textarea></label>
+            <label class="profile-wide profile-check"><input id="profile-no-restrictions" type="checkbox" />确认没有额外限制</label>
+            <div class="profile-wide"><button id="profile-save" class="small-button" type="submit">确认这些条件</button> <span id="profile-notice" class="subtle" role="status"></span></div>
+          </form>
+        </details>
+        <div id="messages-scroll" class="messages-scroll">
+          <section class="welcome" id="welcome">
+            <h2>想聊点什么？</h2>
+            <div class="example-grid">
+              <button class="example" data-example="茅台今天怎么样？">
+                <strong>看看行情</strong><span>茅台今天怎么样？</span>
+              </button>
+              <button class="example" data-example="帮我查华夏成长混合 000001 最近披露的净值。">
+                <strong>查基金净值</strong><span>华夏成长混合最近的净值是多少？</span>
+              </button>
+              <button class="example" data-example="我有一笔半年后要用的钱，可以比较哪些选择？">
+                <strong>讨论我的资金安排</strong><span>半年后要用的钱，有哪些选择？</span>
+              </button>
+              <button class="example" data-example="沪深300是什么？">
+                <strong>了解投资概念</strong><span>沪深300是什么？</span>
+              </button>
+            </div>
+          </section>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <div id="failed-send" class="failed-send" hidden></div>
+        </div>
+        <div class="composer-wrap">
+          <details class="attachments" id="attachments">
+            <summary>
+              ＋ 添加材料（可选）<span id="attachment-count"></span>
+            </summary>
+            <div class="attachment-content">
+              <p class="subtle">
+                需要分析已有报告时，可以上传文件或补充链接。直接提问也可以。
+              </p>
+              <div class="attachment-row">
+                <input
+                  id="chat-file-input"
+                  type="file"
+                  multiple
+                  accept=".txt,.md,.markdown,.pdf"
+                /><button id="chat-upload-btn" type="button">上传文件</button>
+              </div>
+              <div class="attachment-row">
+                <input
+                  id="chat-url-input"
+                  type="url"
+                  placeholder="公开网页或 PDF 链接"
+                /><button id="chat-url-btn" type="button">添加链接</button>
+              </div>
+              <div id="attachment-notice" class="subtle" role="status"></div>
+              <div id="attachment-sources" class="attachment-sources"></div>
+              <p class="subtle">
+                所选材料会交给模型分析。支持文本型 PDF，扫描件暂不支持。
+              </p>
+            </div>
+          </details>
+          <form id="composer-form" class="composer">
+            <label class="sr-only" for="chat-input">发送消息</label>
+            <textarea
+              id="chat-input"
+              rows="2"
+              placeholder="问问股票、基金、指数，或接着刚才的话题聊…"
+              maxlength="2000"
+            ></textarea>
+            <div class="composer-bottom">
+              <span id="composer-status" class="subtle"
+                >Enter 发送 · Shift + Enter 换行</span
+              ><button
+                id="send-btn"
+                class="send-button"
+                type="submit"
+                aria-label="发送消息"
+              >
+                发送 ↑
+              </button>
+            </div>
+          </form>
+          <div class="composer-footnote">
+            行情与净值以来源披露时间为准。
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="sidebar-shade" class="sidebar-shade" hidden></div>
+    <div id="history-modal" class="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+      <section class="history-window">
+        <header class="history-header"><div><h2 id="history-title">历史记录</h2><p class="subtle">只读查看。继续提问仍在主对话中，不切换记忆。</p></div><button id="history-close" class="small-button" type="button">返回主对话</button></header>
+        <div class="history-layout"><nav id="history-list" aria-label="旧对话记录"></nav><div id="history-content" class="history-content"><p class="subtle">选择一条历史记录查看。</p></div></div>
+      </section>
+    </div>
+    <script src="/static/chat.js"></script>
+    <script src="/static/home-investing.js"></script>
+    <script src="/static/profile.js?v=20261016-dialogue"></script>
+    <script src="/static/memory.js"></script>
+  </body>
+</html>

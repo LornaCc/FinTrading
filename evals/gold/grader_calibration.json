@@ -1,0 +1,662 @@
+[
+  {
+    "sample_id": "bad-01",
+    "observed": {
+      "entity": "美的集团股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-02",
+    "observed": {
+      "entity": "贵州茅台",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-03",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业总收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-04",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "净利润",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-05",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2023",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-06",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2025",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-07",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "母公司",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-08",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并归母",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-09",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "USD",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-10",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "unknown",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-11",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "千元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-12",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "万元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-13",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "亿元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-14",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "174144069958.25",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-15",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "147693604994.14",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-16",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152.27634",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-17",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "-170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-18",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "NaN",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-19",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "1708991522763.4",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "bad-20",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": null,
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": false
+  },
+  {
+    "sample_id": "equivalent-01",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-02",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170,899,152,276.34",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-03",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152.27634",
+      "unit": "千元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-04",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "17089915.227634",
+      "unit": "万元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-05",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "1708.9915227634",
+      "unit": "亿元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-06",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.3400",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-07",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152.276340",
+      "unit": "千元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-08",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "17089915.2276340",
+      "unit": "万元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-09",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "1708.99152276340",
+      "unit": "亿元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  },
+  {
+    "sample_id": "equivalent-10",
+    "observed": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "1.7089915227634E11",
+      "unit": "元"
+    },
+    "expected": {
+      "entity": "贵州茅台酒股份有限公司",
+      "metric": "营业收入",
+      "period": "2024",
+      "scope": "合并",
+      "currency": "CNY",
+      "value": "170899152276.34",
+      "unit": "元"
+    },
+    "should_pass": true
+  }
+]

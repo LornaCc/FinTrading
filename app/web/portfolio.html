@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>我的账户 · 金融助手</title>
+  <link rel="stylesheet" href="/static/portfolio.css" />
+  <script src="/static/portfolio.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/"><span class="brand-mark">金</span>金融助手</a><nav aria-label="工作台"><a href="/">主对话</a><a href="/portfolio" aria-current="page">我的账户</a></nav></header>
+  <main>
+    <div class="page-heading"><div><h1>我的投资账户</h1><p class="muted">管理基金持仓，查看操作建议和依据。</p></div><button id="edit-account" class="secondary" type="button">编辑持仓 / 资金条件</button></div>
+    <div id="page-error" class="notice error" role="alert" hidden></div>
+    <div id="loading" class="notice" role="status">正在读取账户…</div>
+    <button id="retry-load" class="secondary" hidden type="button">重新加载账户</button>
+    <div id="workspace" hidden>
+      <section class="metrics" aria-label="账户概览">
+        <div class="metric"><span>已录入持仓市值</span><strong id="metric-holdings">—</strong><small>按你填写的金额汇总</small></div>
+        <div class="metric"><span>账户现金</span><strong id="metric-cash">—</strong><small>尚未投资的账户余额</small></div>
+        <div class="metric"><span>账户资产合计</span><strong id="metric-total">—</strong><small>持仓市值＋已确认现金</small></div>
+      </section>
+      <div id="account-dashboard" class="workspace-grid">
+        <section id="index-valuation" class="panel index-valuation" aria-labelledby="index-valuation-heading" hidden>
+          <div class="section-heading"><h2 id="index-valuation-heading">按指数估算收盘余额</h2><span id="index-valuation-date" class="pill" hidden></span></div>
+          <p id="index-valuation-status" class="muted small"></p>
+          <dl id="index-valuation-totals" class="index-valuation-totals" hidden></dl>
+          <details id="index-valuation-detail" class="review-disclosure" hidden><summary>逐只基金的估算与指数依据</summary><div id="index-valuation-rows"></div></details>
+          <p class="small muted">假设登记日后没有买卖、分红或资金进出。按所选指数收盘点位的变化估算，实际基金价值以披露净值和账户为准。有操作时，请编辑持仓并登记操作后的收盘金额与日期。</p>
+        </section>
+        <aside class="holdings-column">
+          <section class="panel holdings-panel" aria-labelledby="holdings-heading">
+            <div class="section-heading"><h2 id="holdings-heading">持仓一览</h2><span id="holding-count" class="pill">0 只基金</span></div>
+            <p id="holdings-date-note" class="muted small"></p>
+            <div id="holdings-table-empty" class="muted small">还没有持仓，点击“编辑持仓 / 资金条件”开始录入。</div>
+            <table id="holdings-table" class="holdings-table"><colgroup><col class="fund-col" /><col class="amount-col" /><col class="pnl-col" /><col class="weight-col" /></colgroup><thead><tr><th scope="col">基金 / 金额日期</th><th scope="col">金额<span>元</span></th><th scope="col">盈亏<span>元</span></th><th scope="col">账户<span>占比</span></th></tr></thead><tbody id="holdings-table-body"></tbody></table>
+            <p id="holdings-table-note" class="muted small"></p>
+            <div id="account-conditions" class="account-conditions"></div>
+          </section>
+        </aside>
+        <section class="panel review-panel" aria-labelledby="review-heading">
+          <div class="section-heading"><h2 id="review-heading">持仓建议</h2><span id="review-status" class="pill">尚未生成</span></div>
+          <div class="review-toolbar"><button id="refresh-review" class="primary" type="button">更新估算与建议</button><a class="small" href="/?portfolio=review">回主页追问建议 ↗</a></div>
+          <p id="refresh-notice" class="muted small" role="status"></p>
+          <div id="review-stale" class="notice warning" hidden></div>
+          <div id="review-empty" class="review-empty"><span>◎</span><h3>让 agent 分析持仓，给出操作建议。</h3><p>保存基金持仓后即可更新。会说明建议动作、原因，以及什么情况下需要调整；资料可逐步补充。</p></div>
+          <div id="review-content" hidden>
+            <p id="review-time" class="muted small"></p><p id="review-summary" class="review-summary"></p>
+            <div id="review-priorities" class="review-priorities"></div>
+            <details id="review-context" class="review-disclosure"><summary>账户情况与分析方法</summary><div id="account-observations"></div><div id="review-capabilities" class="review-capabilities" hidden></div></details>
+            <details id="fund-details" class="review-disclosure"><summary id="fund-details-label">逐基金分析与数据依据</summary><div id="review-items"></div></details>
+            <details id="analysis-notes" class="review-disclosure"><summary>可补充的信息与数据说明</summary><div id="review-missing"></div><div id="review-warnings"></div></details>
+          </div>
+          <div class="review-footnote">建议基于页面注明日期的公开数据与已录入持仓；历史走势不保证后续表现。系统不会自动提交交易。</div>
+        </section>
+      </div>
+        <form id="account-form" class="account-editor" hidden>
+          <div class="editor-heading"><div><h2>编辑持仓与资金条件</h2><p class="muted small">只有保存后才会更新账户；取消会还原本次修改。</p></div><button id="cancel-edit-top" class="secondary" type="button">取消编辑</button></div>
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">01 / 我的持仓</p><h2>场外基金</h2></div><button id="add-holding" type="button" class="secondary">＋ 添加基金</button></div>
+            <p class="muted small">填写实际持有的份额代码，例如 ETF 联接基金的 A / C 类代码；不同份额分别记录。</p>
+            <div class="base-date-controls"><label>统一收盘登记日<input id="holding-base-date" type="date" /></label><button id="apply-base-date" class="secondary" type="button">填入空白日期</button><span id="base-date-notice" class="muted small" role="status"></span></div>
+            <div id="holdings-empty" class="empty-state"><span class="empty-symbol">＋</span><h3>从第一笔持仓开始</h3><p>先填写基金代码、名称和持有金额，就能查看已有持仓分析。日期、成本、份额和目标比例可以稍后补充。</p><button id="empty-add" type="button" class="secondary">添加我的基金</button></div>
+            <div id="holdings-list"></div>
+            <p class="muted small">有金额日期并选定估算指数的基金可以滚算收盘余额。选择与基金相关的指数作为估算代理。</p>
+          </section>
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">02 / 账户计划</p><h2>资金与风险条件</h2></div><span class="pill">可以稍后补充</span></div>
+            <p class="muted small">这些条件可以逐步补充，不影响先分析已有持仓。填写目标比例后，再增加仓位偏离分析。</p>
+            <div class="field-grid">
+              <label>账户现金（元）<input id="cash_amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="不含上方基金市值" /></label>
+              <label>需要保留的现金（元）<input id="liquidity_reserve" type="number" min="0" step="0.01" inputmode="decimal" placeholder="近期要用的资金" /></label>
+              <label>预计多久不用（个月）<input id="horizon_months" type="number" min="0" max="1200" step="1" placeholder="例如 36" /></label>
+              <label>账户最多接受亏损（%，可选）<input id="max_loss_percent" type="number" min="0" max="100" step="0.01" placeholder="0 表示不能承受亏损" /><small>账户风险偏好，不是每只基金的止损线；成本盈亏也不等于最大回撤。</small></label>
+              <label class="full-width">资金用途（可选）<input id="purpose" maxlength="300" placeholder="例如：长期投资，日常生活费另留" /></label>
+            </div>
+            <details class="plan-options"><summary>再平衡设置</summary><div class="field-grid">
+              <label>仓位偏离提醒（百分点）<input id="band_percent" type="number" min="0" max="50" step="0.01" value="5" /><small>例如目标 20%，偏离超过 5 个百分点时提醒。</small></label>
+              <label>单日调整金额上限（元）<input id="max_daily_trade_amount" type="number" min="0.01" step="0.01" placeholder="可选" /><small>当前仅记录上限；本版不生成交易金额。</small></label>
+            </div></details>
+          </section>
+          <div class="save-bar"><div><strong id="save-state">账户已加载</strong><span id="save-detail" class="muted small"></span></div><div class="save-actions"><button id="cancel-edit" type="button" class="secondary">取消</button><button id="save-account" type="submit" class="primary">保存账户</button></div></div>
+        </form>
+    </div>
+    <footer class="page-footer">账户保存在本机服务中。你决定是否采纳建议，系统不会提交交易。</footer>
+  </main>
+</body>
+</html>

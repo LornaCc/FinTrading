@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "mode": "agent_frozen",
+  "case_ids": [
+    "direct-v2-001",
+    "memory-v2-001",
+    "unseen-direct-v2-001",
+    "unseen-direct-v2-002",
+    "background-v2-001"
+  ],
+  "repeats": 1,
+  "business_time": "2026-10-17T12:00:00+08:00",
+  "enable_model_calls": false,
+  "budget": {
+    "max_requests": 30,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 100000,
+    "output_per_request": 4096,
+    "seconds": 1800,
+    "case_seconds": 600
+  },
+  "judge": {
+    "enabled": true,
+    "version": "financial-rubric-v1",
+    "human_calibrated": false
+  },
+  "campaign": "repair-v2",
+  "dataset_bundle": "evals/versions/agent-repair-v2"
+}

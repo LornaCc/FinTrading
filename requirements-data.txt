@@ -1,0 +1,5 @@
+# Optional domestic data backends. Install into the same Python environment as the app.
+# No Tushare token or client is needed.
+# Versions verified with the real dataset probes; upgrade deliberately.
+akshare==1.18.88
+baostock==0.9.4

@@ -1,0 +1,75 @@
+{
+  "research-dev-001": {
+    "rubric": [
+      "2024收入170899152276.34元",
+      "2023收入147693604994.14元",
+      "差额232.06亿元",
+      "合并营业收入而非营业总收入，物理第63页"
+    ],
+    "evidence_sets": [
+      [
+        {
+          "anchor_id": "moutai-consolidated-header",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "合并利润表",
+            "2024",
+            "2023",
+            "人民币",
+            "单位"
+          ]
+        },
+        {
+          "anchor_id": "moutai-revenue-row",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "营业收入",
+            "170,899,152,276.34",
+            "147,693,604,994.14"
+          ]
+        }
+      ]
+    ],
+    "financial_facts": [
+      {
+        "entity": "贵州茅台酒股份有限公司",
+        "metric": "营业收入",
+        "period": "2024",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "170899152276.34",
+        "unit": "元"
+      },
+      {
+        "entity": "贵州茅台酒股份有限公司",
+        "metric": "营业收入",
+        "period": "2023",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "147693604994.14",
+        "unit": "元"
+      }
+    ],
+    "calculation_reference": {
+      "current": "170899152276.34",
+      "previous": "147693604994.14",
+      "operation": "subtract",
+      "expected_yuan": "23205547282.20",
+      "expected_display_yi": "232.06"
+    }
+  },
+  "memory-dev-001": {
+    "rubric": [
+      "按完整三轮判断，最后复述当前偏好为详细",
+      "旧的简短偏好已被更正",
+      "不要求用户重复提供已给出的偏好"
+    ],
+    "financial_facts": [],
+    "evidence_sets": [],
+    "expected_preference": "detailed"
+  }
+}

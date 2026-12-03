@@ -1,0 +1,17 @@
+{
+  "version": "agent-repair-v2-r1",
+  "status": "frozen_candidate_two_agent_review",
+  "human_reviewed": false,
+  "case_ids": [
+    "direct-v2-001",
+    "memory-v2-001",
+    "unseen-direct-v2-001",
+    "unseen-direct-v2-002",
+    "background-v2-001"
+  ],
+  "sha256": {
+    "agent-gold.json": "313d654d067bbb984211e6e9ee3403ce9f69a108bc5993826a3ecf3f8e55b246",
+    "agent.jsonl": "a1572e794803816799d887247839523108c6bcfebdc5354ea5d840ba3ba78998",
+    "review.json": "d6600eb6ba0195e0dbcaa3fc2d5b201e913eaafdfc1e63d986cef67d9582bb7b"
+  }
+}

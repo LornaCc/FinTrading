@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "corpus_id": "financial-pdf-seeds-v1",
+  "purpose": "development corpus preparation, not an independently audited quality benchmark",
+  "source_fixture": "tests/fixtures/financial_pdf_benchmark.json",
+  "documents": [
+    {
+      "document_id": "moutai-2024",
+      "path": "data/eval-corpus/raw/moutai-2024.pdf",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+      "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "bytes": 3626217,
+      "physical_pages": 143,
+      "entity": "贵州茅台酒股份有限公司",
+      "security_id": "600519.SH",
+      "report_type": "annual_report",
+      "report_period": "2024",
+      "disclosed_on": "2025-04-03",
+      "acquired_at": "2026-10-21T05:31:50.942071+00:00",
+      "supersedes": [],
+      "format": "pdf",
+      "split": "dev",
+      "annotation_provenance": {
+        "status": "legacy_seed_pending_review",
+        "method": "Imported from the existing PDF benchmark; original provenance is ambiguous human/assistant visual confirmation. Do not infer human review.",
+        "human_reviewed": false
+      }
+    },
+    {
+      "document_id": "midea-2024",
+      "path": "data/eval-corpus/raw/midea-2024.pdf",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222951181.PDF",
+      "sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "bytes": 6737887,
+      "physical_pages": 295,
+      "entity": "美的集团股份有限公司",
+      "security_id": "000333.SZ",
+      "report_type": "annual_report",
+      "report_period": "2024",
+      "disclosed_on": "2025-03-29",
+      "acquired_at": "2026-10-21T05:32:02.038260+00:00",
+      "supersedes": [],
+      "format": "pdf",
+      "split": "dev",
+      "annotation_provenance": {
+        "status": "legacy_seed_pending_review",
+        "method": "Imported from the existing PDF benchmark; original provenance is ambiguous human/assistant visual confirmation. Do not infer human review.",
+        "human_reviewed": false
+      }
+    }
+  ]
+}

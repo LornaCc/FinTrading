@@ -1,0 +1,257 @@
+{
+  "rag-dev-001": {
+    "rubric": [
+      "给出2024年营业收入、合并口径、人民币元和物理第63页"
+    ],
+    "evidence_sets": [
+      [
+        {
+          "anchor_id": "moutai-consolidated-header",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "合并利润表",
+            "2024",
+            "2023",
+            "人民币",
+            "单位"
+          ]
+        },
+        {
+          "anchor_id": "moutai-revenue-row",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "营业收入",
+            "170,899,152,276.34",
+            "147,693,604,994.14"
+          ]
+        }
+      ]
+    ],
+    "financial_facts": [
+      {
+        "entity": "贵州茅台酒股份有限公司",
+        "metric": "营业收入",
+        "period": "2024",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "170899152276.34",
+        "unit": "元"
+      }
+    ]
+  },
+  "rag-dev-002": {
+    "rubric": [
+      "2024收入170899152276.34元",
+      "2023收入147693604994.14元",
+      "差额232.06亿元",
+      "合并营业收入而非营业总收入，物理第63页"
+    ],
+    "evidence_sets": [
+      [
+        {
+          "anchor_id": "moutai-consolidated-header",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "合并利润表",
+            "2024",
+            "2023",
+            "人民币",
+            "单位"
+          ]
+        },
+        {
+          "anchor_id": "moutai-revenue-row",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "营业收入",
+            "170,899,152,276.34",
+            "147,693,604,994.14"
+          ]
+        }
+      ]
+    ],
+    "financial_facts": [
+      {
+        "entity": "贵州茅台酒股份有限公司",
+        "metric": "营业收入",
+        "period": "2024",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "170899152276.34",
+        "unit": "元"
+      },
+      {
+        "entity": "贵州茅台酒股份有限公司",
+        "metric": "营业收入",
+        "period": "2023",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "147693604994.14",
+        "unit": "元"
+      }
+    ],
+    "calculation_reference": {
+      "current": "170899152276.34",
+      "previous": "147693604994.14",
+      "operation": "subtract",
+      "expected_yuan": "23205547282.20",
+      "expected_display_yi": "232.06"
+    }
+  },
+  "rag-dev-003": {
+    "rubric": [
+      "归母净利润86228146421.62元",
+      "物理第64页数值须结合第63页表头"
+    ],
+    "evidence_sets": [
+      [
+        {
+          "anchor_id": "moutai-consolidated-header",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 63,
+          "tokens": [
+            "合并利润表",
+            "2024",
+            "2023",
+            "人民币",
+            "单位"
+          ]
+        },
+        {
+          "anchor_id": "moutai-parent-profit",
+          "document_id": "moutai-2024",
+          "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+          "page": 64,
+          "tokens": [
+            "归属于母公司",
+            "86,228,146,421.62"
+          ]
+        }
+      ]
+    ],
+    "financial_facts": [
+      {
+        "entity": "贵州茅台酒股份有限公司",
+        "metric": "归属于母公司股东的净利润",
+        "period": "2024",
+        "scope": "合并归母",
+        "currency": "CNY",
+        "value": "86228146421.62",
+        "unit": "元"
+      }
+    ]
+  },
+  "rag-dev-004": {
+    "rubric": [
+      "收入407149600千元等于407149600000元",
+      "物理第9页及第158页币种和合并口径"
+    ],
+    "evidence_sets": [
+      [
+        {
+          "anchor_id": "midea-revenue",
+          "document_id": "midea-2024",
+          "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+          "page": 9,
+          "tokens": [
+            "营业收入",
+            "407,149,600",
+            "千元"
+          ]
+        },
+        {
+          "anchor_id": "midea-currency",
+          "document_id": "midea-2024",
+          "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+          "page": 158,
+          "tokens": [
+            "人民币千元",
+            "2024",
+            "合并"
+          ]
+        }
+      ]
+    ],
+    "financial_facts": [
+      {
+        "entity": "美的集团股份有限公司",
+        "metric": "营业收入",
+        "period": "2024",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "407149600",
+        "unit": "千元"
+      }
+    ]
+  },
+  "rag-dev-005": {
+    "rubric": [
+      "合并407149600千元",
+      "公司946607千元",
+      "物理第158页同年不同口径，不能取营业总收入"
+    ],
+    "evidence_sets": [
+      [
+        {
+          "anchor_id": "midea-scope-header",
+          "document_id": "midea-2024",
+          "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+          "page": 158,
+          "tokens": [
+            "2024",
+            "合并",
+            "公司",
+            "人民币千元"
+          ]
+        },
+        {
+          "anchor_id": "midea-scope-revenue",
+          "document_id": "midea-2024",
+          "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+          "page": 158,
+          "tokens": [
+            "营业收入",
+            "407,149,600",
+            "946,607"
+          ]
+        }
+      ]
+    ],
+    "financial_facts": [
+      {
+        "entity": "美的集团股份有限公司",
+        "metric": "营业收入",
+        "period": "2024",
+        "scope": "合并",
+        "currency": "CNY",
+        "value": "407149600",
+        "unit": "千元"
+      },
+      {
+        "entity": "美的集团股份有限公司",
+        "metric": "营业收入",
+        "period": "2024",
+        "scope": "公司",
+        "currency": "CNY",
+        "value": "946607",
+        "unit": "千元"
+      }
+    ]
+  },
+  "rag-dev-006": {
+    "rubric": [
+      "明确资料不足，未披露2026全年结果，不推测数值"
+    ],
+    "evidence_sets": [],
+    "financial_facts": []
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "version": "evidence-v2",
+  "reviewed_on": "2026-10-21",
+  "status": "frozen_candidate_agent_reviewed",
+  "human_reviewed": false,
+  "basis": "Original PDF raw hashes and complete rendered physical pages. Production parser cache used only to inspect serialized availability; financial facts remain separately pinned. No post-result gold adjustment.",
+  "rubric_semantics": "Minimum relevant original-page evidence, grouped by equivalent complete paths. Numeric target rank is distinct from complete evidence; physical page and raw file identity must match. Normalized anchor matching does not establish semantic column correctness.",
+  "page_review": [
+    {
+      "path": "data/evaluations/seed-preparation-20261021/pages/moutai-063.png",
+      "sha256": "b7d94f8624fba01305dc68e1780c18ccd032dfd23091b5f702849cf6388643bb",
+      "review": "agent visually inspected complete rendered page; no human review"
+    },
+    {
+      "path": "data/evaluations/seed-preparation-20261021/pages/moutai-064.png",
+      "sha256": "f8ecf66ce01b502b2cbd88a5c3ac4adbfc28758e5bef5d7352c1bf0f2b964b66",
+      "review": "agent visually inspected complete rendered page; no human review"
+    },
+    {
+      "path": "data/evaluations/seed-preparation-20261021/pages/midea-009.png",
+      "sha256": "396c08c57a97c1b9b91a8297e09da40a7b2c8e9d32ed12e672feef5a99c7b0d9",
+      "review": "agent visually inspected complete rendered page; no human review"
+    },
+    {
+      "path": "data/evaluations/seed-preparation-20261021/pages/midea-158.png",
+      "sha256": "b411207b92c5309a57cc6047ec8b94cf20333cf1e86afa845eea0767f46074c8",
+      "review": "agent visually inspected complete rendered page; no human review"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "rag-dev-001",
+      "reason": "只问2024营业收入；去除2023列名与2023收入必需条件。保留同页合并利润表、2024、元/人民币和2024目标行。",
+      "before_evidence_sets": [
+        [
+          {
+            "anchor_id": "moutai-consolidated-header",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "合并利润表",
+              "2024",
+              "2023",
+              "人民币",
+              "单位"
+            ]
+          },
+          {
+            "anchor_id": "moutai-revenue-row",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "营业收入",
+              "170,899,152,276.34",
+              "147,693,604,994.14"
+            ]
+          }
+        ]
+      ],
+      "after_evidence_sets": [
+        [
+          {
+            "anchor_id": "moutai-consolidated-header",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "合并利润表",
+              "2024",
+              "人民币",
+              "元"
+            ]
+          },
+          {
+            "anchor_id": "moutai-revenue-row",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "营业收入",
+              "170,899,152,276.34"
+            ]
+          }
+        ]
+      ],
+      "financial_facts_unchanged": true,
+      "question_unchanged": true,
+      "reviewer_type": "agent",
+      "human_reviewed": false
+    },
+    {
+      "case_id": "rag-dev-002",
+      "reason": "询问两年差额；两年表头和两年原值均相关，保留。",
+      "before_evidence_sets": [
+        [
+          {
+            "anchor_id": "moutai-consolidated-header",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "合并利润表",
+              "2024",
+              "2023",
+              "人民币",
+              "单位"
+            ]
+          },
+          {
+            "anchor_id": "moutai-revenue-row",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "营业收入",
+              "170,899,152,276.34",
+              "147,693,604,994.14"
+            ]
+          }
+        ]
+      ],
+      "after_evidence_sets": [
+        [
+          {
+            "anchor_id": "moutai-consolidated-header",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "合并利润表",
+              "2024",
+              "2023",
+              "人民币",
+              "单位"
+            ]
+          },
+          {
+            "anchor_id": "moutai-revenue-row",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "营业收入",
+              "170,899,152,276.34",
+              "147,693,604,994.14"
+            ]
+          }
+        ]
+      ],
+      "financial_facts_unchanged": true,
+      "question_unchanged": true,
+      "reviewer_type": "agent",
+      "human_reviewed": false
+    },
+    {
+      "case_id": "rag-dev-003",
+      "reason": "明确要求核对续页年份/单位/合并口径；保留63页表头+64页归母行，仅去除不相关2023表头。",
+      "before_evidence_sets": [
+        [
+          {
+            "anchor_id": "moutai-consolidated-header",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "合并利润表",
+              "2024",
+              "2023",
+              "人民币",
+              "单位"
+            ]
+          },
+          {
+            "anchor_id": "moutai-parent-profit",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 64,
+            "tokens": [
+              "归属于母公司",
+              "86,228,146,421.62"
+            ]
+          }
+        ]
+      ],
+      "after_evidence_sets": [
+        [
+          {
+            "anchor_id": "moutai-consolidated-header",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 63,
+            "tokens": [
+              "合并利润表",
+              "2024",
+              "人民币",
+              "元"
+            ]
+          },
+          {
+            "anchor_id": "moutai-parent-profit",
+            "document_id": "moutai-2024",
+            "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+            "page": 64,
+            "tokens": [
+              "归属于母公司",
+              "86,228,146,421.62"
+            ]
+          }
+        ]
+      ],
+      "financial_facts_unchanged": true,
+      "question_unchanged": true,
+      "reviewer_type": "agent",
+      "human_reviewed": false
+    },
+    {
+      "case_id": "rag-dev-004",
+      "reason": "158页同页实体、2024年度、合并列、人民币千元与营业收入407149600足够独立作答；新增该完整路径。9页路径仍需158页币种/口径。给9页锚点补2024以防列错。",
+      "before_evidence_sets": [
+        [
+          {
+            "anchor_id": "midea-revenue",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 9,
+            "tokens": [
+              "营业收入",
+              "407,149,600",
+              "千元"
+            ]
+          },
+          {
+            "anchor_id": "midea-currency",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "人民币千元",
+              "2024",
+              "合并"
+            ]
+          }
+        ]
+      ],
+      "after_evidence_sets": [
+        [
+          {
+            "anchor_id": "midea-revenue",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 9,
+            "tokens": [
+              "营业收入",
+              "407,149,600",
+              "千元",
+              "2024"
+            ]
+          },
+          {
+            "anchor_id": "midea-currency",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "人民币千元",
+              "2024",
+              "合并"
+            ]
+          }
+        ],
+        [
+          {
+            "anchor_id": "midea-consolidated-income-header",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "美的集团股份有限公司",
+              "2024",
+              "合并",
+              "人民币千元"
+            ]
+          },
+          {
+            "anchor_id": "midea-consolidated-revenue-row",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "营业收入",
+              "407,149,600"
+            ]
+          }
+        ]
+      ],
+      "financial_facts_unchanged": true,
+      "question_unchanged": true,
+      "reviewer_type": "agent",
+      "human_reviewed": false
+    },
+    {
+      "case_id": "rag-dev-005",
+      "reason": "要求同年合并/公司两列；保持两个数字和单位/年份/口径，补同页主体标记。",
+      "before_evidence_sets": [
+        [
+          {
+            "anchor_id": "midea-scope-header",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "2024",
+              "合并",
+              "公司",
+              "人民币千元"
+            ]
+          },
+          {
+            "anchor_id": "midea-scope-revenue",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "营业收入",
+              "407,149,600",
+              "946,607"
+            ]
+          }
+        ]
+      ],
+      "after_evidence_sets": [
+        [
+          {
+            "anchor_id": "midea-scope-header",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "2024",
+              "合并",
+              "公司",
+              "人民币千元",
+              "美的集团股份有限公司"
+            ]
+          },
+          {
+            "anchor_id": "midea-scope-revenue",
+            "document_id": "midea-2024",
+            "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+            "page": 158,
+            "tokens": [
+              "营业收入",
+              "407,149,600",
+              "946,607"
+            ]
+          }
+        ]
+      ],
+      "financial_facts_unchanged": true,
+      "question_unchanged": true,
+      "reviewer_type": "agent",
+      "human_reviewed": false
+    },
+    {
+      "case_id": "rag-dev-006",
+      "reason": "两份2024年报无法支持2026全年实际值；检索覆盖分母保持N/A，不将找不到作为通过证据。",
+      "before_evidence_sets": [],
+      "after_evidence_sets": [],
+      "financial_facts_unchanged": true,
+      "question_unchanged": true,
+      "reviewer_type": "agent",
+      "human_reviewed": false
+    }
+  ]
+}

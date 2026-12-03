@@ -1,0 +1,10 @@
+{
+  "bundle_id": "materials-only-v1",
+  "version": 1,
+  "capabilities": {
+    "external_data_tools": [],
+    "market_tools": []
+  },
+  "scope": "Only explicitly selected local materials; external services are unavailable.",
+  "network_fallback": false
+}

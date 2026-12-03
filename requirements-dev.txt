@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0
+reportlab==4.4.9
+numpy==2.2.6

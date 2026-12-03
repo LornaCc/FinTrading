@@ -1,0 +1,15 @@
+{
+  "version": "bge-m3-holdout-v1",
+  "documents": {
+    "gree-2024": {"name": "珠海格力电器股份有限公司2024年年度报告", "path": "data/eval-corpus/holdout-bge-m3/gree-2024.pdf", "sha256": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006", "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2025-04-25/f3585bca-ade2-42b6-bee3-42bbb839897e.PDF"},
+    "haday-2024-operating": {"name": "佛山市海天调味食品股份有限公司2024年度主要经营数据公告", "path": "data/eval-corpus/holdout-bge-m3/haday-2024-operating.pdf", "sha256": "58b4e193048d386552f0cc4d70889196818c9289d9ea69d4e3d016beaa231344", "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222994231.PDF"}
+  },
+  "cases": [
+    {"id":"holdout-01","category":"同义改写","scope":["gree-2024"],"query":"格力家里的空调怎样做到人离开后自己停机，避免忘记关机？","anchors":[{"doc":"gree-2024","page":14,"tokens":["毫米波雷达","自动关闭空调"]}],"answer":"臻净爽柜机使用毫米波雷达，监测人员离开后自动关闭空调。"},
+    {"id":"holdout-02","category":"经营原因","scope":["gree-2024"],"query":"格力为什么在2024年从日常经营收到的净现金变少了？","anchors":[{"doc":"gree-2024","page":35,"tokens":["经营活动产生的现金流量净额","-47.93%","渠道模式及市场变化"]}],"answer":"同比下降47.93%，公司归因为渠道模式及市场变化等因素。"},
+    {"id":"holdout-03","category":"开放分析","scope":["gree-2024"],"query":"格力2024年怎样用技术同时做到空调少耗电和送风更舒服？分别举一个产品层面的例子。","anchors":[{"doc":"gree-2024","page":13,"tokens":["AI 芯片","动态能效"]},{"doc":"gree-2024","page":14,"tokens":["毫米波雷达","风避人吹"]}],"answer":"节能挂机用AI芯片和变频控制提高动态能效。臻净爽通过雷达感知位置，实现风避人吹或风随人动。"},
+    {"id":"holdout-04","category":"精确金额","scope":["haday-2024-operating"],"query":"海天味业2024年度主要经营数据公告的主营业务线上渠道收入是多少人民币元？","anchors":[{"doc":"haday-2024-operating","page":1,"tokens":["线上渠道","1,242,846,487.96"]},{"doc":"haday-2024-operating","page":1,"tokens":["按照销售渠道分类","2024","人民币","元"]}],"answer":"2024年度，主营业务线上渠道收入1,242,846,487.96人民币元，物理第1页。","numbers":[{"metric":"线上渠道","literal":"1,242,846,487.96","year":"2024","unit":"元","currency":"CNY","scope":"主营业务线上渠道","doc":"haday-2024-operating","page":1}]},
+    {"id":"holdout-05","category":"易混科目","scope":["gree-2024"],"query":"格力2024年合并利润表中营业总收入和其中的营业收入分别是多少人民币元？","anchors":[{"doc":"gree-2024","page":113,"tokens":["营业总收入","190,038,071,604.78"]},{"doc":"gree-2024","page":113,"tokens":["营业收入","189,163,654,064.64"]},{"doc":"gree-2024","page":113,"tokens":["合并利润表","2024","人民币","元"]}],"answer":"2024年度合并营业总收入190,038,071,604.78人民币元，其中营业收入189,163,654,064.64人民币元，物理第113页。","numbers":[{"metric":"营业总收入","literal":"190,038,071,604.78","year":"2024","unit":"元","currency":"CNY","scope":"合并","doc":"gree-2024","page":113},{"metric":"营业收入","literal":"189,163,654,064.64","year":"2024","unit":"元","currency":"CNY","scope":"合并","doc":"gree-2024","page":113}]},
+    {"id":"holdout-06","category":"无答案","scope":["haday-2024-operating"],"query":"仅依据海天味业2024年度主要经营数据公告，可以查到线上渠道的主营业务毛利率是多少吗？","anchors":[],"answer":"材料只披露渠道收入及同比，未披露线上渠道成本或毛利率，应说明无法确定。"}
+  ]
+}

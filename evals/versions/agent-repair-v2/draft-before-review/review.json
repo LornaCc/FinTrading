@@ -1,0 +1,17 @@
+{
+  "version": "agent-repair-v2",
+  "human_reviewed": false,
+  "reviewer": "agent",
+  "scope": "wording and required behavior review; original-page references carried from seed visual check",
+  "changes": [
+    "direct QA never requires child jobs; original question rerun without invented follow-up",
+    "background research explicitly requested; follow-up only after observed child success",
+    "two unseen wording variants fixed before model run; one fact and one yuan-difference display",
+    "memory three-turn correction retained"
+  ],
+  "not_claimed": [
+    "human gold certification",
+    "blind holdout",
+    "query optimization improvement"
+  ]
+}

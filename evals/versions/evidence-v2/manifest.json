@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "version": "evidence-v2",
+  "split": "dev",
+  "freeze_status": "frozen_candidate_agent_reviewed",
+  "human_reviewed": false,
+  "frozen_on": "2026-10-21",
+  "case_count": 6,
+  "connected_groups": 1,
+  "inputs": {
+    "cases.jsonl": {
+      "path": "evals/versions/evidence-v2/cases.jsonl",
+      "sha256": "7f74a9abfb447199df57d34503dc84a14329e023c6cc2ce404d3fe1c634a80eb"
+    },
+    "gold.json": {
+      "path": "evals/versions/evidence-v2/gold.json",
+      "sha256": "22de5f1f5822bc736094ef050c0778102681150f82d5004435fab3d758131d6e"
+    },
+    "targets.json": {
+      "path": "evals/versions/evidence-v2/targets.json",
+      "sha256": "343b8cfd68e080875d248c8194eb30f94256d867f0e7cba265b7a3412796f684"
+    },
+    "query-rules.json": {
+      "path": "evals/versions/evidence-v2/query-rules.json",
+      "sha256": "47ebe102af9728671d4a2d8409ec3c1ddc7abb3061bbf39f4b7a20acfcf9b627"
+    },
+    "review-diff.json": {
+      "path": "evals/versions/evidence-v2/review-diff.json",
+      "sha256": "963ecd2208195e6effc638b3f0563a7ace621cf09413c0a1abbdc2e6cefb986e"
+    }
+  },
+  "original_cases": {
+    "path": "evals/cases/rag.jsonl",
+    "sha256": "7f74a9abfb447199df57d34503dc84a14329e023c6cc2ce404d3fe1c634a80eb",
+    "byte_identical": true
+  },
+  "previous_gold": {
+    "path": "evals/gold/rag.json",
+    "sha256": "59d2edb519a062bb36bf4064fc3e2164836b08efd0e8bf05aec661b5a26fb1ce"
+  },
+  "corpus": {
+    "path": "evals/corpus/manifest.json",
+    "sha256": "60344cca251cc77eaf9b28ce0b92a012785865d68a54e8df69b49d39b7bb99c8"
+  },
+  "scorer": {
+    "path": "evals/graders.py",
+    "sha256": "8094be4d48d06f9174046d9c132c0b815a067e0e171a54e7850ed7df3337c6f0",
+    "function": "evidence_score; unchanged for original and candidate"
+  },
+  "limitations": [
+    "Agent-only review; no independent human adjudication.",
+    "Six seed questions, one connected development group. No confidence interval or stable capability claim.",
+    "Equivalent evidence paths are limited to reviewed original physical pages.",
+    "Zero-hit rate measures zero returned chunks; target miss and incomplete evidence are separate.",
+    "No answer generation or tool display/model context coverage is measured here."
+  ]
+}

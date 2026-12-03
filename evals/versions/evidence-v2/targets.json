@@ -1,0 +1,75 @@
+{
+  "rag-dev-001": [
+    {
+      "anchor_id": "moutai-revenue-row",
+      "document_id": "moutai-2024",
+      "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "page": 63,
+      "tokens": [
+        "营业收入",
+        "170,899,152,276.34"
+      ]
+    }
+  ],
+  "rag-dev-002": [
+    {
+      "anchor_id": "moutai-revenue-row",
+      "document_id": "moutai-2024",
+      "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "page": 63,
+      "tokens": [
+        "营业收入",
+        "170,899,152,276.34",
+        "147,693,604,994.14"
+      ]
+    }
+  ],
+  "rag-dev-003": [
+    {
+      "anchor_id": "moutai-parent-profit",
+      "document_id": "moutai-2024",
+      "raw_sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30",
+      "page": 64,
+      "tokens": [
+        "归属于母公司",
+        "86,228,146,421.62"
+      ]
+    }
+  ],
+  "rag-dev-004": [
+    {
+      "anchor_id": "midea-revenue",
+      "document_id": "midea-2024",
+      "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "page": 9,
+      "tokens": [
+        "营业收入",
+        "407,149,600"
+      ]
+    },
+    {
+      "anchor_id": "midea-consolidated-revenue-row",
+      "document_id": "midea-2024",
+      "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "page": 158,
+      "tokens": [
+        "营业收入",
+        "407,149,600"
+      ]
+    }
+  ],
+  "rag-dev-005": [
+    {
+      "anchor_id": "midea-scope-revenue",
+      "document_id": "midea-2024",
+      "raw_sha256": "b17a9b9b84bca1d2a4e4a3cadc5dd5ba5c85e3f1fd2d758acd3315b5b040ecd9",
+      "page": 158,
+      "tokens": [
+        "营业收入",
+        "407,149,600",
+        "946,607"
+      ]
+    }
+  ],
+  "rag-dev-006": []
+}

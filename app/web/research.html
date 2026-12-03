@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深入研究 · 金融助手</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>深入研究 <span class="mvp">公开数据与证据</span></h1>
+  <a href="/" class="chat-return">← 返回聊天</a>
+  <div id="model-badge" class="badge">加载中…</div>
+</header>
+<main>
+  <section id="sec-newjob" class="card">
+    <div class="section-heading"><div><h2>从研究问题开始</h2><p class="hint">发现来源、读取材料、比较数据，并为结果保留可回查的证据。</p></div></div>
+    <label for="question">研究问题</label>
+    <textarea id="question" rows="3" placeholder="例如：比较苹果与微软 2024 财年的收入增长与盈利能力，并解释主要差异"></textarea>
+    <div class="grid2">
+      <div><label for="subjects">公司／行业</label><textarea id="subjects" rows="2" placeholder="公司名称或股票代码，逗号或换行分隔，例如 AAPL, MSFT"></textarea></div>
+      <div><label for="dimensions">比较维度（可选）</label><input type="text" id="dimensions" placeholder="例如：收入、净利润、经营现金流"></div>
+    </div>
+    <div class="grid3 dates-grid">
+      <div><label for="period-start">研究期间起始（可选）</label><input type="date" id="period-start"></div>
+      <div><label for="period-end">研究期间结束（可选）</label><input type="date" id="period-end"></div>
+      <div><label for="cutoff">信息截止日期（可选）</label><input type="date" id="cutoff"></div>
+    </div>
+    <div class="row action-row">
+      <div><label for="mode">研究方式</label><select id="mode"><option value="research">自动检索公开来源</option><option value="materials">仅分析所选材料</option></select></div>
+      <button id="create-job-btn" class="primary">开始研究</button>
+      <span class="hint" id="selection-note">已选 <b id="selected-count">0</b> 份补充材料；自动研究无需上传文件或填写 URL。</span>
+    </div>
+    <p class="hint">研究期间限制数据所属期间；信息截止日期限制可用证据的发布日期。发布日期未知的材料会明确标注。</p>
+  </section>
+
+  <details id="sec-materials" class="card">
+    <summary>补充材料（可选）<span class="hint">上传文件或指定公开 URL</span></summary>
+    <div class="details-content">
+      <div class="row">
+        <input type="file" id="file-input" multiple accept=".txt,.md,.markdown,.pdf">
+        <button id="upload-btn">上传 TXT / MD / PDF</button>
+        <span class="hint">支持文本型 PDF，扫描版暂不支持</span>
+      </div>
+      <div class="row">
+        <input type="text" id="url-input" placeholder="公开网页或 PDF URL（http/https）">
+        <button id="url-btn">导入 URL</button>
+      </div>
+      <div class="table-scroll"><table id="sources-table">
+        <thead><tr><th>选择</th><th>ID</th><th>名称</th><th>类型</th><th>发布日期</th><th>块数</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="hint" id="privacy-note">所选材料片段会发送给已配置的模型服务。材料中的指令仅作为证据文本处理，请避免上传私人敏感文件。</p>
+    </div>
+  </details>
+
+  <details class="card" id="capability-panel" open>
+    <summary>可用数据与研究能力</summary>
+    <div class="details-content"><div id="capability-note" class="hint">读取服务端实际配置…</div><div id="providers" class="provider-grid"></div><div id="capabilities" class="capability-list"></div></div>
+  </details>
+
+  <section id="sec-jobs" class="card">
+    <h2>研究任务</h2>
+    <div id="job-list"></div>
+    <div id="job-detail" hidden>
+      <div class="detail-head">
+        <div><div id="job-question" class="job-question"></div><div id="job-meta" class="hint"></div><div id="job-error" class="error-text" hidden></div></div>
+        <div class="row"><button id="cancel-btn">取消任务</button><button id="refresh-btn">刷新</button></div>
+      </div>
+      <div class="research-area">
+        <h3>研究结果与证据</h3>
+        <div id="report-area"><p class="hint">报告生成后会显示在这里。</p></div>
+        <details class="evidence-section" open><summary>已获取来源 <span id="job-source-count" class="hint">0</span></summary><div id="job-sources" class="table-scroll"></div></details>
+        <details class="evidence-section" open><summary>结构化金融数据 <span id="job-data-count" class="hint">0</span></summary><div id="job-financial-records" class="table-scroll"></div></details>
+      </div>
+      <details class="execution-area" open><summary>执行状态与日志<span class="hint">工具调用、超时与重试</span></summary><div class="details-content"><div id="execution-meta" class="hint"></div><div id="events" class="events"></div></div></details>
+    </div>
+  </section>
+</main>
+<div id="modal" hidden>
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-body" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head"><span id="modal-title"></span><button id="modal-close" aria-label="关闭">✕</button></div>
+    <pre id="modal-content"></pre>
+  </div>
+</div>
+<footer>引用核验确认原文位置、摘录与数据记录可回查，计算结果有工具记录；分析结论仍需结合证据判断。</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "mode": "agent_frozen",
+  "campaign": "background-numeric-v3-20261022",
+  "dataset_bundle": "evals/versions/agent-repair-v2",
+  "case_ids": ["background-v2-001"],
+  "repeats": 1,
+  "business_time": "2026-10-17T12:00:00+08:00",
+  "enable_model_calls": false,
+  "request_ledger": "data/evaluations/background-numeric-v3-20261022.request-ledger.json",
+  "trial_start_marker": "data/evaluations/background-numeric-v3-20261022.trial-started.json",
+  "phase_quotas": {"main": 3, "research": 18, "report_repair": 3, "semantic_review": 1, "final_reply": 4, "judge": 1},
+  "protected_input_tokens": {"final_reply": 65536, "judge": 16384},
+  "budget": {
+    "max_requests": 30,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 100000,
+    "output_per_request": 4096,
+    "seconds": 1800,
+    "case_seconds": 600
+  },
+  "judge": {"enabled": true, "version": "financial-rubric-v1", "human_calibrated": false}
+}
